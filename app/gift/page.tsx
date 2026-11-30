@@ -3,11 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import CheckoutButton from "../CheckoutButton";
 import FaqAccordion from "../FaqAccordion";
-import GiftBar from "./GiftBar";
+import CountdownBar from "../CountdownBar";
 import GiftCard from "./GiftCard";
 import { headers } from "next/headers";
 import { currencyForCountry, currencySymbol } from "../../lib/pricing";
-import { BF_ANCHOR, BlackFridayTag, isBlackFriday } from "../../lib/black-friday";
 
 export const metadata: Metadata = {
   title: "Shibori Masterclass: Gift Someone You Love A Calm New Hobby",
@@ -57,10 +56,10 @@ export default async function GiftPage() {
   );
   const priceBox = (id?: string) => (
     <div id={id} className="checkout-box" style={{ maxWidth: 520, margin: '0 auto', padding: '40px 44px', borderRadius: 14, border: '2px solid rgba(199,145,91,0.45)', background: '#ffffff', boxShadow: '0 4px 24px rgba(0,0,0,0.06)', textAlign: 'center' }}>
-      {bf ? <><BlackFridayTag /><div className="price-old">{sym}{BF_ANCHOR}</div></> : <div className="price-old price-value">A {sym}97 value</div>}
+      <div className="price-old price-value">A {sym}97 value</div>
       <p className="now-only" style={{ fontSize: 44, color: 'var(--ink)', fontWeight: 700, marginBottom: 8 }}>Gift it for <span style={{ color: '#2d4a8f' }}>{sym}49.99</span></p>
       <div className="price-note">One time payment. <span className="lifetime-break" />Lifetime access for them.</div>
-      <div style={{ marginTop: 20 }}><CheckoutButton href="/checkout?gift=1" label={<>Give This Gift</>} /></div>
+      <div style={{ marginTop: 20 }}><CheckoutButton /></div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 20 }}>
         <div style={{ flex: 1, height: 1, background: 'rgba(0,0,0,0.12)' }} />
         <p style={{ margin: 0, fontWeight: 500, fontSize: 16, whiteSpace: 'nowrap', color: 'var(--ink-muted)' }} className="guarantee-text">90 Day Money Back Guarantee</p>
@@ -76,11 +75,9 @@ export default async function GiftPage() {
       <p className="ps-note" style={{ marginTop: 20 }}>You choose the day it arrives on the next page.</p>
     </div>
   );
-
-  const bf = isBlackFriday();
   return (
     <main className="overflow-hidden">
-      <GiftBar />
+      <CountdownBar />
 
       <style dangerouslySetInnerHTML={{ __html: `
         :root {
@@ -441,8 +438,7 @@ export default async function GiftPage() {
                   <li>Rubber gloves</li>
                   <li>Plain white cotton fabric</li>
                 </ul>
-                <p>All together it&apos;s <strong>under {sym}30</strong> at any craft shop, and they can start the moment they open the gift email.</p>
-                <p style={{ marginBottom: 0 }}><strong>Good news: we provide Amazon links for all of them.</strong></p>
+                <p style={{ marginBottom: 0 }}>All together it&apos;s <strong>under {sym}30</strong> at any craft shop, and they can start the moment they open the gift email.</p>
               </div>
             </div>
           </section>
